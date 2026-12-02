@@ -41,7 +41,7 @@ from .parsers import (
 from .aws import AwsSolver
 from curl_cffi import requests as curl_requests
 
-IMPERSONATE = "chrome"
+IMPERSONATE = "chrome152_macos"
 
 logger = logging.getLogger(__name__)
 
@@ -184,21 +184,21 @@ def request_json_url(url: str) -> Any:
     return raw_json
 
 
-USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
 HEADERS = {
-    "connection": "keep-alive",
     "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
-    "cache-control": "no-cache",
-    "pragma": "no-cache",
+    "accept-language": "en-US,en;q=0.9",
+    "cache-control": "max-age=0",
     "priority": "u=0, i",
-    "sec-ch-ua": '"Not(A:Brand";v="8", "Chromium";v="144", "Google Chrome";v="144"',
+    "sec-ch-ua": '"Chromium";v="152", "Not?A_Brand";v="24", "Google Chrome";v="152"',
     "sec-ch-ua-mobile": "?0",
     "sec-ch-ua-platform": '"macOS"',
     "sec-fetch-dest": "document",
     "sec-fetch-mode": "navigate",
-    "sec-fetch-site": "same-origin",
+    "sec-fetch-site": "none",
+    "sec-fetch-user": "?1",
     "upgrade-insecure-requests": "1",
-    "user-agent": f"{USER_AGENT}",
+    "user-agent": USER_AGENT,
 }
 
 
